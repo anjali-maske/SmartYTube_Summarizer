@@ -17,6 +17,13 @@ if st.button("Summarize Video"):
             st.success("Summary generated successfully!")
             st.markdown("### 📝 Summary:")
             st.write(summary)
+
+            st.download_button(
+                label="Download summary as .txt",
+                data=summary,
+                file_name="youtube_summary.txt",
+                mime="text/plain"
+            )
         except Exception as e:
             st.error(f"❌ Error: {str(e)}")
     else:
